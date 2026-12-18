@@ -1,0 +1,4 @@
+- A tool declared as def echo(x: str, /) -> str, called through Client with {"x": "hi"}, returns its result (not is_error); the same holds for an async tool and for a sync tool run in a worker thread.
+- A prompt declared as def greet(name: str, /) renders through get_prompt, and a resource template posonly://{name} with def read(name: str, /) returns its content through read_resource.
+- Mixed signatures bind correctly: positional-only parameters with defaults use the default when omitted, and positional-only, ordinary, keyword-only and injected Context parameters can appear together.
+- New regression tests cover the three surfaces, and the existing test suite still passes under uv run pytest; advertised input schemas do not change and no public API changes.
